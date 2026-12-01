@@ -290,6 +290,13 @@ footer a,footer p{color:#fff!important}
   .pluri-grid{gap:16px}
   .t1{left:-3%} .t2{right:-3%} .t3{left:-3%}
 }
+.pluri-grid>div{min-width:0}
+@media (max-width:420px){
+  .stairs{font-size:8.4vw!important}
+  .stairs span[aria-hidden]{margin-left:calc(var(--i)*8px)}
+  .press{grid-template-columns:1fr!important}
+  .press a{min-width:0}
+}
 @media (max-width:560px){
   .big3-label{font-size:14px;transform:translate(-90%,-48%)}
   .big3-label b{font-size:26px}
