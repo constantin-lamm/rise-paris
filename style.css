@@ -156,8 +156,8 @@ header.scrolled .brand-logo{height:52px}
 .hero h1 .w-red{--dir:1}
 .js .hs .wi{opacity:0;transform:translateX(-.7em);filter:blur(6px)}
 .js .hs.on .wi{opacity:1;transform:none;filter:none;transition:opacity .15s,transform .4s cubic-bezier(.15,.85,.25,1),filter .35s;transition-delay:calc(var(--i)*55ms)}
-.js .eyebrow{clip-path:inset(0 100% 0 0)}
-.js .eyebrow.on{clip-path:inset(0 0 0 0);transition:clip-path .4s cubic-bezier(.7,0,.2,1)}
+.js .eyebrow{opacity:0}
+.js .eyebrow.on{opacity:1;animation:wipeX .4s cubic-bezier(.7,0,.2,1) backwards}
 .js .page-hero .pop-words{--d0:350ms}
 .typed .ch{opacity:1}
 .js .typed .ch{opacity:0}
@@ -166,13 +166,14 @@ header.scrolled .brand-logo{height:52px}
 /* Apparitions : glissé vers le haut + volet --------------------------------- */
 /* Le vocabulaire de la vidéo : volet horizontal (comme le volet vert), texte qui glisse de côté avec flou de vitesse,
    chiffres qui zooment comme le « 3 », pastilles qui s'allument une à une comme les rayons. Jamais de montée par le bas. */
-.js .reveal{clip-path:inset(0 100% 0 0)}
-.js .reveal.in{clip-path:inset(0 0 0 0);transition:clip-path .42s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--d,0)*80ms)}
+.js .reveal{opacity:0}
+.js .reveal.in{opacity:1;animation:wipeX .42s cubic-bezier(.7,0,.2,1) backwards;animation-delay:calc(var(--d,0)*80ms)}
+@keyframes wipeX{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 .js .reveal>*:not(.k):not(li){opacity:0;transform:translateX(-26px);filter:blur(4px)}
 .js .reveal.in>*:not(.k):not(li){opacity:1;transform:none;filter:none;transition:opacity .2s,transform .45s cubic-bezier(.15,.85,.25,1),filter .35s;transition-delay:calc(var(--d,0)*80ms + 260ms)}
 .js .reveal .k{opacity:0;transform:scale(.35);filter:blur(6px);transform-origin:0 60%}
 .js .reveal.in .k{opacity:1;transform:none;filter:none;transition:opacity .15s,transform .5s var(--pop),filter .35s;transition-delay:calc(var(--d,0)*80ms + 200ms)}
-.js .chips.reveal{clip-path:none}
+.js .chips.reveal,.js .chips.reveal.in{opacity:1;animation:none}
 .js .chips.reveal>li{opacity:0;transform:scale(0)}
 .js .chips.reveal.in>li{opacity:1;transform:none;transition:opacity .1s,transform .35s var(--pop);transition-delay:calc(var(--i,0)*70ms)}
 .js .steps .reveal>b{display:inline-block}
@@ -349,7 +350,7 @@ footer p{font-size:15px}
 .on .lb-roofpath{animation:lbDraw .8s cubic-bezier(.5,0,.3,1) 1.2s forwards}
 .on .lb-sun{animation:lbPop .45s cubic-bezier(.2,.9,.3,1.15) 1.9s forwards}
 .on .ray{animation:lbRay .32s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:calc(2.3s + var(--k)*.05s)}
-.on .lb-txt{animation:lbTxt .3s steps(4,end) 2.75s forwards}
+.on .lb-txt{animation:lbTxt .32s linear 2.75s forwards}
 .on .lb-restart{animation:lbUp .9s var(--ease) 2.6s forwards}
 .on .lb-l{animation:lbIn .01s linear forwards;animation-delay:calc(2.65s + var(--i)*.22s)}
 .on .lb-tag{animation:lbTag .7s steps(14,end) 3.55s forwards}
@@ -357,10 +358,10 @@ footer p{font-size:15px}
 @keyframes lbDraw{to{stroke-dashoffset:0}}
 @keyframes lbPop{to{transform:scale(1)}}
 @keyframes lbRay{to{transform:none;opacity:1}}
-@keyframes lbTxt{to{transform:scaleX(0)}}
+@keyframes lbTxt{0%,24%{transform:scaleX(1)}25%,49%{transform:scaleX(.7)}50%,74%{transform:scaleX(.4)}75%,99%{transform:scaleX(.12)}100%{transform:scaleX(.01);opacity:0}}
 @keyframes lbUp{to{transform:none}}
 @keyframes lbIn{to{opacity:1}}
-@keyframes lbTag{to{clip-path:inset(0 0 0 0)}}
+@keyframes lbTag{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -1% 0 0)}}
 
 /* Orientation */
 .orient-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
@@ -536,10 +537,10 @@ footer p{font-size:15px}
 .js .ph-sun .ray{transform:scale(.5) rotate(-16deg);opacity:0;transform-origin:410px 404px}
 .ph-sun.on .lb-sun{animation:lbPop .45s cubic-bezier(.2,.9,.3,1.15) .5s forwards}
 .ph-sun.on .ray{animation:lbRay .32s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:calc(.85s + var(--k)*.05s)}
-.ph-sun.on .lb-txt{animation:lbTxt .3s steps(4,end) 1.3s forwards}
+.ph-sun.on .lb-txt{animation:lbTxt .32s linear 1.3s forwards}
 @media (max-width:900px){.ph-sun{width:min(52vw,300px);opacity:.8}}
 @media (prefers-reduced-motion:reduce){
-  .js .reveal,.js .eyebrow{clip-path:none!important}
+  .js .reveal,.js .eyebrow{clip-path:none!important;opacity:1!important;animation:none!important}
   .js .reveal>*,.js .reveal .k,.js .hs .wi,.js .chips.reveal>li{opacity:1!important;transform:none!important;filter:none!important}
   .js .ph-sun .lb-sun,.js .ph-sun .ray,.js .hero .ray{transform:none!important;opacity:1!important}
   .lb-txt{display:none}
