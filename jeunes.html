@@ -8,21 +8,23 @@
 <meta name="description" content="Tu as moins de 25 ans et tu as subi des violences sexuelles ? Ce n'est pas de ta faute. Ce que tu ressens, à qui en parler, comment porter plainte, et comment RISE peut t'aider.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@300;400;500;600;700;800;900&family=Patrick+Hand&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=64814ea5">
+<link rel="stylesheet" href="campagne.css?v=221018df">
+<script>document.documentElement.className+=' js'</script>
 </head>
-<body>
+<body class="p-jeunes">
 <div class="progress" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <filter id="crayon" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter>
-    <symbol id="d-sun" viewBox="0 0 200 160"><g filter="url(#crayon)"><path d="M46 150C42 100 70 72 100 72C132 72 160 100 156 150C124 158 78 158 46 150Z" fill="#F07070"/><g stroke="#F07070" stroke-width="12" stroke-linecap="round" fill="none"><path d="M15.9 122.1L-5.6 117.5"/><path d="M38.1 80.3L22.3 65.0"/><path d="M79.2 56.6L73.9 35.2"/><path d="M123.7 57.3L129.8 36.2"/><path d="M161.9 80.3L177.7 65.0"/><path d="M184.1 122.1L205.6 117.5"/></g></g></symbol>
-    <symbol id="d-house" viewBox="0 0 220 200"><path filter="url(#crayon)" d="M30 190V82L122 16L192 64" fill="none" stroke="#0068B8" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="d-heart" viewBox="0 0 100 92"><path filter="url(#crayon)" d="M50 84C22 64 8 46 14 28C20 12 42 10 50 30C58 10 80 12 86 28C92 46 78 64 50 84Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="d-star" viewBox="0 0 100 100"><path filter="url(#crayon)" d="M50.0 10.0L60.6 37.4L89.9 39.0L67.1 57.6L74.7 86.0L50.0 70.0L25.3 86.0L32.9 57.6L10.1 39.0L39.4 37.4Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="d-arrow" viewBox="0 0 120 70"><g filter="url(#crayon)" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14C38 6 78 14 104 48"/><path d="M86 46L106 52L108 30"/></g></symbol>
-    <symbol id="d-cloud" viewBox="0 0 124 72"><path filter="url(#crayon)" d="M30 62C10 62 8 38 28 36C30 16 58 10 68 28C76 16 102 20 100 40C118 40 120 62 100 62Z" fill="#fff" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></symbol>
-    <symbol id="d-wave" viewBox="0 0 240 24" preserveAspectRatio="none"><path filter="url(#crayon)" d="M4 14C24 4 40 22 60 12S96 4 116 12S150 20 176 10S210 6 236 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></symbol>
+    <symbol id="d-sun" viewBox="0 0 200 160"><g><path d="M46 150C42 100 70 72 100 72C132 72 160 100 156 150C124 158 78 158 46 150Z" fill="#F07070"/><g stroke="#F07070" stroke-width="12" stroke-linecap="round" fill="none"><path d="M15.9 122.1L-5.6 117.5"/><path d="M38.1 80.3L22.3 65.0"/><path d="M79.2 56.6L73.9 35.2"/><path d="M123.7 57.3L129.8 36.2"/><path d="M161.9 80.3L177.7 65.0"/><path d="M184.1 122.1L205.6 117.5"/></g></g></symbol>
+    <symbol id="d-house" viewBox="0 0 220 200"><path d="M30 190V82L122 16L192 64" fill="none" stroke="#0068B8" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="d-heart" viewBox="0 0 100 92"><path d="M50 84C22 64 8 46 14 28C20 12 42 10 50 30C58 10 80 12 86 28C92 46 78 64 50 84Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="d-star" viewBox="0 0 100 100"><path d="M50.0 10.0L60.6 37.4L89.9 39.0L67.1 57.6L74.7 86.0L50.0 70.0L25.3 86.0L32.9 57.6L10.1 39.0L39.4 37.4Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="d-arrow" viewBox="0 0 120 70"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14C38 6 78 14 104 48"/><path d="M86 46L106 52L108 30"/></g></symbol>
+    <symbol id="d-cloud" viewBox="0 0 124 72"><path d="M30 62C10 62 8 38 28 36C30 16 58 10 68 28C76 16 102 20 100 40C118 40 120 62 100 62Z" fill="#fff" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></symbol>
+    <symbol id="d-wave" viewBox="0 0 240 24" preserveAspectRatio="none"><path d="M4 14C24 4 40 22 60 12S96 4 116 12S150 20 176 10S210 6 236 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></symbol>
   </defs>
 </svg>
 
@@ -211,5 +213,6 @@
 </div>
 
 <script src="site.js?v=0e5b252c"></script>
+<script src="campagne.js?v=24541e15"></script>
 </body>
 </html>
