@@ -320,7 +320,7 @@ footer p{font-size:15px}
 @keyframes flashStage{0%{background:var(--pink)}25%{background:var(--blue)}50%{background:var(--yellow)}75%{background:var(--sky)}100%{background:#fff}}
 .htag{position:absolute;z-index:2;font:900 clamp(15px,1.6vw,20px)/1 var(--f);text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;color:var(--ink)}
 .t1{left:-7%;top:12%;background:var(--yellow)} .t2{right:-6%;top:30%;background:var(--pink)}
-.t3{left:-5%;bottom:20%;background:var(--green)} .t4{right:4%;bottom:-4%;background:var(--sky)}
+.t3{left:-5%;bottom:2%;background:var(--green)} .t4{right:4%;bottom:-4%;background:var(--sky)}
 .js .htag{opacity:0;transform:scale(0) rotate(-8deg)}
 .hero-art.on .htag{animation:tagPop .45s var(--pop) forwards;animation-delay:calc(4.4s + var(--i)*.14s)}
 @keyframes tagPop{to{opacity:1;transform:none}}
