@@ -31,6 +31,13 @@
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ h.classList.add('on'); }); });
   });
 
+  // Titres de section : les mots glissent de côté avec un flou de vitesse ; les étiquettes s'ouvrent en volet
+  var heads = [];
+  d.querySelectorAll('main h2:not(.sr-only)').forEach(function(h){ if (!h.closest('.film')) { splitWords(h); h.classList.add('hs'); heads.push(h); } });
+  d.querySelectorAll('main .eyebrow').forEach(function(e){ heads.push(e); });
+  d.querySelectorAll('.chips').forEach(function(c){ Array.prototype.forEach.call(c.children, function(li, i){ li.style.setProperty('--i', i); }); });
+  d.querySelectorAll('.ph-sun').forEach(function(sn){ requestAnimationFrame(function(){ sn.classList.add('on'); }); });
+
   // Texte tapé lettre à lettre (le texte entier reste lisible par les lecteurs d'écran)
   d.querySelectorAll('[data-type]').forEach(function(el){
     var txt = el.textContent, sr = d.createElement('span'), vis = d.createElement('span');
@@ -42,7 +49,7 @@
   });
 
   // Blocs animés quand ils arrivent à l'écran
-  var blocks = d.querySelectorAll('[data-anim]');
+  var blocks = Array.prototype.slice.call(d.querySelectorAll('[data-anim]')).concat(heads);
   if (reduce || !('IntersectionObserver' in window)) { blocks.forEach(function(b){ b.classList.add('on'); }); }
   else {
     var io = new IntersectionObserver(function(entries){
@@ -89,7 +96,8 @@
     },
     // 3. Le logo se monte en blanc, flashs de couleur, « C'est un centre de santé », passage en couleurs
     sc3: function(s, t){
-      v(s, '--sunp', seg(t, .02, .1)); v(s, '--rst', Math.floor(seg(t, .1, .24) * 7) / 7); v(s, '--roof', seg(t, .24, .38));
+      v(s, '--sunp', seg(t, .02, .08));
+      each(s.querySelectorAll('.ray'), function(r, k){ v(r, '--rk', seg(t, .06 + k * .012, .1 + k * .012)); }); v(s, '--rst', Math.floor(seg(t, .1, .24) * 7) / 7); v(s, '--roof', seg(t, .24, .38));
       each(s.querySelectorAll('.lb-l'), function(l, k){ l.classList.toggle('v', t > .4 + k * .04); });
       v(s, '--grow', seg(t, .55, .6)); v(s, '--tg', t > .64 ? 1 : 0);
       var bg = t < .56 ? C.pink : t < .6 ? C.blue : t < .64 ? C.red : t < .69 ? C.yellow : t < .73 ? C.green : t < .9 ? C.sky : C.white;
