@@ -120,7 +120,7 @@ header.scrolled .brand-logo{height:52px}
   .menu>li>a::after,.menu-btn::after{left:0;right:auto;width:80px}
   .menu-btn svg{display:none}
   .has-sub::after{display:none}
-  .sub{position:static;width:auto;opacity:1;visibility:visible;transform:none;box-shadow:none;padding:0 0 18px}
+  .sub{position:static;width:auto;opacity:1;visibility:inherit;transform:none;box-shadow:none;padding:0 0 18px}
   .menu-extra{display:flex;flex-direction:column;gap:12px;margin-top:28px}
   .menu-open .bar-ctas .btn-accent{visibility:hidden}
 }
@@ -553,3 +553,6 @@ footer p{font-size:15px}
 .bar-ctas .btn-accent svg{animation:beat 1.8s ease-in-out infinite}
 @keyframes beat{0%,55%,100%{transform:scale(1)}18%{transform:scale(1.25)}36%{transform:scale(.94)}}
 @media (prefers-reduced-motion:reduce){.bar-ctas .btn-accent::after,.bar-ctas .btn-accent svg{animation:none!important}}
+
+/* Les liens du bas de page ne passent plus sous les boutons flottants */
+@media (min-width:621px){.foot-bottom{padding-right:190px}}
